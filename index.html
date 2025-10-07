@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="landing-page">
+        <div class="content text-center text-white">
+            <h1>Kamu Dapat Kejutan!</h1>
+            <p>Klik tombol di bawah ini untuk melihatnya.</p>
+            <button type="button" class="btn btn-primary btn-lg shadow-lg" data-bs-toggle="modal" data-bs-target="#birthdayModal">
+              Buka Ucapan ✨
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="birthdayModal" tabindex="-1" aria-labelledby="birthdayModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="birthdayModalLabel">Selamat Ulang Tahun! 🎉</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <h2 id="ucapan-title" class="pacifico-font">Selamat Ulang Tahun, [Nama]!</h2>
+                        <p id="ucapan-text" class="poppins-font">Semoga di usiamu yang baru ini, kamu selalu diberikan kebahagiaan, kesehatan, dan semua impianmu tercapai. Teruslah menjadi pribadi yang menginspirasi!</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="text-center my-4">
+                        <h3 class="pacifico-font">Doa Terbaik Untukmu</h3>
+                        <p id="doa-text" class="poppins-font">Ya Tuhan, berkahilah setiap langkahnya, mudahkanlah segala urusannya, dan limpahkanlah rahmat-Mu kepadanya. Jadikanlah ia pribadi yang lebih baik lagi di tahun ini. Amin.</p>
+                    </div>
+
+                    <div class="row text-center g-3">
+                        <h3 class="pacifico-font">Kenangan Kita</h3>
+                        <div class="col-md-4">
+                            <img id="frame1" src="frame1.jpg" class="img-fluid rounded shadow" alt="Kenangan 1">
+                        </div>
+                        <div class="col-md-4">
+                            <img id="frame2" src="frame2.jpg" class="img-fluid rounded shadow" alt="Kenangan 2">
+                        </div>
+                        <div class="col-md-4">
+                            <img id="frame3" src="frame3.jpg" class="img-fluid rounded shadow" alt="Kenangan 3">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Memuat konten dari Local Storage saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const ucapanTitle = localStorage.getItem('ucapanTitle');
+            const ucapanText = localStorage.getItem('ucapanText');
+            const doaText = localStorage.getItem('doaText');
+            const frame1 = localStorage.getItem('frame1');
+            const frame2 = localStorage.getItem('frame2');
+            const frame3 = localStorage.getItem('frame3');
+            const background = localStorage.getItem('background');
+
+            if (ucapanTitle) document.getElementById('ucapan-title').innerText = ucapanTitle;
+            if (ucapanText) document.getElementById('ucapan-text').innerText = ucapanText;
+            if (doaText) document.getElementById('doa-text').innerText = doaText;
+            if (frame1) document.getElementById('frame1').src = frame1;
+            if (frame2) document.getElementById('frame2').src = frame2;
+            if (frame3) document.getElementById('frame3').src = frame3;
+            if (background) document.querySelector('.landing-page').style.backgroundImage = `url('${background}')`;
+        });
+    </script>
+</body>
+</html>
